@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahnaf's Personal Profile</title>
+  <meta name="description" content="Personal profile website of As Ad Ahnaf.">
+  <meta name="theme-color" content="#050818">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%239a74f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+
+  <!-- Applies the saved theme before the page paints. Dark is the default. -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+
+  <!-- Font: San Francisco on Apple devices, Inter as the fallback elsewhere -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- If JavaScript is off, show everything instead of waiting for scroll animations -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .about-card, .detail, .edu-item, .social-card { opacity: 1 !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- Thin progress bar at the top that fills as you scroll -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Decorative background glow (does not affect layout) -->
+  <div class="bg-glow" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <!-- Cursor glow: only shown on desktop with a mouse (see script.js). It never blocks clicks. -->
+  <div class="cursor-fx" id="cursorFx" aria-hidden="true">
+    <div class="cursor-glow cursor-glow-main"><span class="cursor-glow-inner"></span></div>
+    <div class="cursor-glow cursor-glow-core"><span class="cursor-glow-inner"></span></div>
+  </div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="Ahnaf, home">Ahnaf<span class="brand-dot">.</span></a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#info" class="nav-link">Personal Info</a></li>
+        <li><a href="#about" class="nav-link">About Me</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+      </ul>
+
+        <!-- Theme button: switches between dark (default) and light -->
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ 1. HOME / HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-text">
+          <p class="hero-hello">Hello, I'm</p>
+          <h1 class="hero-name">As Ad Ahnaf</h1>
+          <p class="hero-welcome">
+            Welcome to my personal profile website. Explore my interests, skills, education, and personal journey.
+          </p>
+          <div class="hero-actions">
+            <a href="#info" class="btn btn-primary">View my profile</a>
+            <a href="#about" class="btn btn-ghost">Read about me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <button type="button" class="avatar avatar-trigger" id="profilePhotoButton" aria-label="Open message and rating popup" aria-haspopup="dialog">
+            <span class="avatar-inner">
+              <!-- To change the picture, replace photo.webp (or edit the file name below) -->
+              <img src="photo.webp" alt="Profile picture of As Ad Ahnaf" width="900" height="900">
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 2. PERSONAL INFORMATION ============ -->
+    <section class="section" id="info">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal">Personal Information</h2>
+
+        <article class="glass card info-card reveal">
+          <dl class="details">
+            <div class="detail">
+              <dt>Full Name</dt>
+              <dd>As Ad Ahnaf</dd>
+            </div>
+            <div class="detail">
+              <dt>Nickname</dt>
+              <dd>Ahnaf</dd>
+            </div>
+            <div class="detail">
+              <dt>Date of Birth</dt>
+              <dd>23 January 2010</dd>
+            </div>
+            <div class="detail">
+              <dt>Gender</dt>
+              <dd>Male</dd>
+            </div>
+            <div class="detail">
+              <dt>Nationality</dt>
+              <dd>Bangladeshi</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 3. ABOUT ME ============ -->
+    <section class="section" id="about">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal">About Me</h2>
+
+        <!-- Four topic cards. Click a card to open its popup.
+             To edit a popup's text, change the data-text of that card. -->
+        <div class="about-grid reveal-group">
+          <button type="button" class="about-card" style="--c-rgb: 79, 140, 255" aria-haspopup="dialog" data-text="I'm Ahnaf, a curious and creative person who loves exploring new things, learning new skills, and expressing myself through creativity. I always enjoy discovering new ideas and improving myself.">
+            <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.6 3.8-5.6 7-5.6s6.1 2 7 5.6"/></svg></span>
+            <span class="about-card-title">Who I Am</span>
+            <span class="about-card-sub">My identity and personality</span>
+          </button>
+
+          <button type="button" class="about-card" style="--c-rgb: 154, 116, 245" aria-haspopup="dialog" data-text="I'm passionate about gaming and computers. I enjoy exploring PC hardware, learning about new technologies, building PC setups, and experiencing different games. For me, gaming is more than entertainment — it's a passion.">
+            <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-.7 3.3a2.5 2.5 0 0 1-4.3 1.1L15 15.5H9l-1.9 2.3a2.5 2.5 0 0 1-4.3-1.1l-.7-3.3A4.5 4.5 0 0 1 6.5 8z"/><path d="M7.5 10.2v3M6 11.7h3"/><circle cx="16" cy="11" r=".7" fill="currentColor"/><circle cx="18" cy="12.7" r=".7" fill="currentColor"/></svg></span>
+            <span class="about-card-title">Interests</span>
+            <span class="about-card-sub">Things I enjoy</span>
+          </button>
+
+          <button type="button" class="about-card" style="--c-rgb: 47, 184, 255" aria-haspopup="dialog" data-text="My goal is to continuously improve my skills, expand my knowledge, explore new opportunities, and build meaningful projects. I want to turn my ideas into reality and achieve something meaningful in the future.">
+            <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg></span>
+            <span class="about-card-title">My Goals</span>
+            <span class="about-card-sub">Dreams and ambitions</span>
+          </button>
+
+          <button type="button" class="about-card" style="--c-rgb: 186, 108, 250" aria-haspopup="dialog" data-text="I believe in continuous learning, self-improvement, and consistency. I see every challenge as an opportunity to learn something new. I believe that progress comes from patience, dedication, and never giving up on personal growth.">
+            <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.7h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+            <span class="about-card-title">My Mindset</span>
+            <span class="about-card-sub">How I see the world</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal">Education</h2>
+
+        <!-- Institution card -->
+        <div class="reveal">
+          <div class="edu-hero">
+            <div class="edu-hero-text">
+              <p class="edu-hero-label">Institution</p>
+              <h3 class="edu-hero-name">Rajshahi Cantonment Public School &amp; College</h3>
+            </div>
+            <button type="button" class="edu-info-btn" id="eduInfoBtn" aria-haspopup="dialog" aria-label="About the institution">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M12 10.6v7.2"/><circle cx="12" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Education details (edit the values below to update them) -->
+        <div class="edu-panel reveal">
+          <div class="edu-grid">
+            <div class="edu-item" style="--i:0">
+              <p class="edu-item-label">Class</p>
+              <p class="edu-item-value">XI</p>
+            </div>
+            <div class="edu-item" style="--i:1">
+              <p class="edu-item-label">Group</p>
+              <p class="edu-item-value">Business Studies</p>
+            </div>
+            <div class="edu-item" style="--i:2">
+              <p class="edu-item-label">Form</p>
+              <p class="edu-item-value">Shimul</p>
+            </div>
+            <div class="edu-item" style="--i:3">
+              <p class="edu-item-label">Roll</p>
+              <p class="edu-item-value">422</p>
+            </div>
+            <div class="edu-item edu-item-wide" style="--i:4">
+              <p class="edu-item-label">House</p>
+              <p class="edu-item-value">Padma</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. CONNECT WITH ME ============ -->
+    <section class="section" id="connect">
+      <div class="container container-narrow">
+        <h2 class="section-title section-title-sub reveal">Connect With Me</h2>
+        <p class="section-sub reveal">Let&rsquo;s connect and stay in touch.</p>
+
+        <!-- The whole card is a link. To change a link, edit the href below. -->
+        <div class="social-grid reveal-group">
+
+          <a class="social-card social-yt" style="--i:0" href="https://youtube.com/@edited109" target="_blank" rel="noopener noreferrer" aria-label="YouTube, channel EDITED109. Opens in a new tab">
+            <span class="social-top">
+              <span class="social-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="0.8" y="4.2" width="22.4" height="15.6" rx="4.6" fill="#FF0000"/><path d="M9.6 8.7v6.6l5.8-3.3z" fill="#fff"/></svg></span>
+              <span class="social-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+            </span>
+            <span class="social-title">YouTube</span>
+            <span class="social-name">EDITED109</span>
+            <span class="social-user">@edited109</span>
+            <span class="social-desc">Subscribe to my YouTube channel and explore my content.</span>
+            <span class="social-btn">Visit Channel <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="social-card social-ig" style="--i:1" href="https://www.instagram.com/ahnaf_19x" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @ahnaf_19x. Opens in a new tab">
+            <span class="social-top">
+              <span class="social-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="0.28" cy="1.05" r="1.25"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.25" stop-color="#FA7E1E"/><stop offset="0.5" stop-color="#D62976"/><stop offset="0.75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect x="0.8" y="0.8" width="22.4" height="22.4" rx="6.4" fill="url(#igGrad)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></span>
+              <span class="social-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+            </span>
+            <span class="social-title">Instagram</span>
+            <span class="social-name">@ahnaf_19x</span>
+            <span class="social-desc">Follow me on Instagram and stay updated.</span>
+            <span class="social-btn">Follow Me <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 5. FOOTER ============ -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Ahnaf. All Rights Reserved.</p>
+    <button type="button" class="about-website-trigger" id="aboutWebsiteButton" aria-haspopup="dialog">About Website</button>
+  </footer>
+
+  <!-- ============ ABOUT ME POPUP ============ -->
+  <div class="modal" id="aboutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="icon-btn modal-close" aria-label="Close popup" data-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-icon" id="modalIcon"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <p class="modal-text" id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- ============ INSTITUTION INFO POPUP ============ -->
+  <div class="modal" id="eduModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="eduModalTitle">
+      <button type="button" class="icon-btn modal-close" aria-label="Close popup" data-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v5"/></svg>
+      </div>
+      <h3 class="modal-title" id="eduModalTitle">About the Institution</h3>
+      <p class="modal-sub">Rajshahi Cantonment Public School &amp; College</p>
+      <!-- Edit the two paragraphs below to change the popup text -->
+      <p class="modal-text">Rajshahi Cantonment Public School &amp; College is the educational institution I attend in Bangladesh.</p>
+      <p class="modal-text">I am currently studying in Class XI in the Business Studies group, and it is where I continue my education and keep learning every day.</p>
+    </div>
+  </div>
+
+
+  <div class="modal" id="visitorModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog visitor-dialog" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
+      <button type="button" class="icon-btn modal-close" aria-label="Close popup" data-close>×</button>
+      <h3 class="modal-title" id="visitorModalTitle">Leave a Message</h3>
+      <p class="modal-sub">Have something to say? I'd love to hear from you.</p>
+      <form id="visitorMessageForm" class="visitor-form">
+        <label for="visitorName">Your Name <span>(optional)</span></label>
+        <input id="visitorName" name="name" type="text" maxlength="80" placeholder="Enter your name">
+        <label for="visitorMessage">Your Message</label>
+        <textarea id="visitorMessage" name="message" rows="4" maxlength="1500" placeholder="Write something..." required></textarea>
+        <button class="btn btn-primary visitor-send" type="submit">Send via WhatsApp</button>
+      </form>
+      <div class="rating-panel">
+        <h4>Rate My Website</h4><p class="modal-sub">How was your experience?</p>
+        <div class="rating-stars" role="group" aria-label="Rate this website from 1 to 5 stars">
+          <button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+        <button type="button" class="btn btn-ghost rating-submit" id="submitRating" disabled>Submit Rating</button>
+        <p class="rating-feedback" id="ratingFeedback" aria-live="polite"></p>
+        <p class="rating-note">Ratings are saved only in this browser; they are not sent to a public database.</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="aboutWebsiteModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog about-website-dialog" role="dialog" aria-modal="true" aria-labelledby="aboutWebsiteTitle">
+      <button type="button" class="icon-btn modal-close" aria-label="Close popup" data-close>×</button>
+      <h3 class="modal-title" id="aboutWebsiteTitle">About This Website</h3><p class="modal-sub">Ahnaf's Personal Profile</p>
+      <p class="modal-text">This website was created to showcase my personal profile, interests, and creative journey.</p>
+      <dl class="website-meta">
+        <div><dt>Website Name</dt><dd>Ahnaf's Personal Profile</dd></div><div><dt>Created By</dt><dd>As Ad Ahnaf</dd></div><div><dt>Built With</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>AI Used</dt><dd>Claude AI</dd></div><div><dt>Created On</dt><dd>3 December, 2026</dd></div><div><dt>Last Updated</dt><dd>3 December, 2026</dd></div><div><dt>Version</dt><dd>1.0</dd></div>
+      </dl><p class="made-by">Made with ❤️ by Ahnaf</p>
+    </div>
+  </div>
+\n  <script src="script.js" defer></script>
+</body>
+</html>
